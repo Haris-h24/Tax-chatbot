@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RITA — UK Tax Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+<script src="/static/script.js" defer></script>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">💼</span>
+      <span>RITA</span>
+    </div>
+
+    <nav class="header-actions">
+      <button id="profileBtn" class="btn ghost" title="Profile">Profile</button>
+      <button id="darkToggle" class="btn ghost" title="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Ask smarter tax questions.</h1>
+      <p class="muted">Grounded in HMRC/GOV.UK guidance. Clear answers with citations.<br>
+        <small>This is general information, not personal tax advice.</small>
+      </p>
+
+      <div class="chips" role="list">
+        <button class="chip" data-q="What is the self assessment deadline?">Self Assessment deadline</button>
+        <button class="chip" data-q="What expenses can I claim as self-employed working from home?">WFH expenses</button>
+        <button class="chip" data-q="How much income tax on £50,000 salary?">Tax on £50k</button>
+        <button class="chip" data-q="How does capital gains tax work on selling shares?">CGT on shares</button>
+      </div>
+    </section>
+
+    <!-- Chat layout -->
+    <section class="chat-grid">
+      <!-- Chat card -->
+      <div class="card chat">
+        <div id="chatBox" class="chat-box" aria-live="polite"></div>
+
+        <div class="composer">
+          <textarea id="userInput" rows="1" placeholder="Type your tax question…"></textarea>
+          <button id="sendBtn" class="btn primary">Send</button>
+        </div>
+
+        <p class="disclaimer muted">
+          Responses are for general guidance only and may reference HMRC/GOV.UK sources.
+        </p>
+      </div>
+
+      <!-- Side panel -->
+      <aside class="card side">
+        <h3>Sources</h3>
+        <ul id="sourcesList" class="sources"></ul>
+
+        <div class="sep"></div>
+
+        <h3>Session</h3>
+        <div class="session">
+          <button id="clearBtn" class="btn ghost small">Clear chat</button>
+          <button id="copyBtn" class="btn ghost small">Copy last answer</button>
+          <span id="statusDot" class="dot" title="Status"></span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2025 RITA</span>
+  </footer>
+
+  <!-- Profile Modal -->
+  <dialog id="profileModal" class="modal">
+    <form method="dialog" class="modal-card">
+      <header>
+        <h3>Your Profile</h3>
+      </header>
+      <div class="grid2">
+        <label> Name
+          <input id="pName" type="text" placeholder="Optional"/>
+        </label>
+        <label> Role
+          <select id="pRole">
+            <option value="">—</option>
+            <option>employee</option>
+            <option>self-employed</option>
+            <option>employer</option>
+            <option>director</option>
+          </select>
+        </label>
+        <label> Region
+          <select id="pRegion">
+            <option>England/Wales</option>
+            <option>Scotland</option>
+            <option>N. Ireland</option>
+          </select>
+        </label>
+        <label> Tax year
+          <input id="pTaxYear" type="text" value="2024/25"/>
+        </label>
+        <label class="full"> Homeworking method
+          <select id="pHW">
+            <option value="">—</option>
+            <option>simplified</option>
+            <option>actual</option>
+          </select>
+        </label>
+      </div>
+      <menu class="modal-actions">
+        <button class="btn ghost" value="cancel">Cancel</button>
+        <button id="saveProfile" class="btn primary" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

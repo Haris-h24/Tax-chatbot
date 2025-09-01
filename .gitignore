@@ -1,0 +1,7 @@
+﻿.venv/
+__pycache__/
+faiss_index_cli/
+feedback_cli.jsonl
+.env
+*.pyc
+.DS_Store
