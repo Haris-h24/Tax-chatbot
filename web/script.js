@@ -1,5 +1,5 @@
 // ===== Config =====
-const API_BASE = "http://127.0.0.1:8000"; // change if needed
+const API_BASE = "";
 const chatBox = document.getElementById("chatBox");
 const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
